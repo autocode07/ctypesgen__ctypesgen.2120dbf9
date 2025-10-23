@@ -429,11 +429,6 @@ def p_shift_expression(p):
                          | shift_expression LEFT_OP additive_expression
                          | shift_expression RIGHT_OP additive_expression
     """
-    if len(p) == 2:
-        p[0] = p[1]
-    else:
-        name, op, format = shift_ops_dict[p[2]]
-        p[0] = expressions.BinaryExpressionNode(name, op, format, (False, False), p[1], p[3])
 
 
 rel_ops_dict = {
